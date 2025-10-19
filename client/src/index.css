@@ -1,0 +1,192 @@
+/* ========== Base Layout ========== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ========== Navbar ========== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 20px;
+  padding: 10px 20px;
+  flex-shrink: 0;
+}
+
+/* ========== Light/Dark Mode ========== */
+.home.dark {
+  background: #1e1e1e;
+  color: white;
+}
+
+.home.light {
+  background: #f9f9f9;
+  color: black;
+}
+
+button {
+  transition: 0.3s;
+}
+button:hover {
+  opacity: 0.85;
+}
+
+/* ========== Panels ========== */
+.main > div {
+  overflow: auto;
+  border-right: 1px solid #ccc;
+}
+
+/* FileExplorer */
+.file-explorer {
+  width: 20%;
+  min-width: 180px;
+}
+
+/* CodeEditor */
+.code-editor {
+  width: 40%;
+  min-width: 300px;
+}
+
+/* Preview */
+.preview-pane {
+  width: 40%;
+  min-width: 300px;
+  border-right: none;
+}
+
+/* ========== Responsive (Tablet / Mobile) ========== */
+@media (max-width: 1024px) {
+  .main {
+    flex-direction: column;
+  }
+
+  .file-explorer,
+  .code-editor,
+  .preview-pane {
+    width: 100%;
+    min-width: unset;
+    border-right: none;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .code-editor {
+    order: 2;
+  }
+
+  .preview-pane {
+    order: 3;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  nav h2 {
+    font-size: 22px;
+  }
+
+  button {
+    font-size: 14px;
+  }
+}
+
+/* ========== Tiny Screens ========== */
+@media (max-width: 600px) {
+  nav {
+    font-size: 16px;
+    padding: 8px 12px;
+  }
+  h4 {
+    font-size: 14px;
+  }
+}
+/* ===== Editor Control Row (Save/Load bar) ===== */
+.editor-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  background: var(--control-bg);
+  padding: 8px;
+  border-radius: 6px;
+}
+
+/* Small input boxes */
+.editor-controls input {
+  padding: 5px;
+  border-radius: 4px;
+  border: 1px solid #aaa;
+  flex: 1 1 180px;
+  min-width: 150px;
+}
+
+/* Buttons */
+.editor-controls button {
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .editor-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .editor-controls input,
+  .editor-controls button {
+    width: 100%;
+  }
+}
+/* ===== Custom Scrollbar for Editor and Panels ===== */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e0e0e0; /* light gray background for light mode */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888; /* thumb color */
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Dark mode scrollbar */
+.home.dark ::-webkit-scrollbar-track {
+  background: #2b2b2b;
+}
+
+.home.dark ::-webkit-scrollbar-thumb {
+  background: #777;
+}
+
+.home.dark ::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+
